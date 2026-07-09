@@ -6,6 +6,7 @@ function App() {
     return saved ? JSON.parse(saved) : [];
   });
   const [text, setText] = useState('');
+  const [filter, setFilter] = useState('all');
 
   useEffect(() => {
     localStorage.setItem('todos', JSON.stringify(todos));
@@ -31,6 +32,12 @@ function App() {
 
   const doneCount = todos.filter(t => t.done).length;
 
+  const filteredTodos = todos.filter(t => {
+    if (filter === 'active') return !t.done;
+    if (filter === 'completed') return t.done;
+    return true;
+  });
+
   return (
     <div className="app">
       <h1>Todo List</h1>
@@ -46,11 +53,27 @@ function App() {
         <button onClick={addTodo}>Add</button>
       </div>
 
-      {todos.length === 0 ? (
-        <p className="empty">Nothing here yet. Add your first task above.</p>
+      {todos.length > 0 && (
+        <div className="filters">
+          {['all', 'active', 'completed'].map(f => (
+            <button
+              key={f}
+              className={'filter-btn' + (filter === f ? ' active' : '')}
+              onClick={() => setFilter(f)}
+            >
+              {f.charAt(0).toUpperCase() + f.slice(1)}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {filteredTodos.length === 0 ? (
+        <p className="empty">
+          {todos.length === 0 ? 'Nothing here yet. Add your first task above.' : 'No todos in this view.'}
+        </p>
       ) : (
         <ul className="todo-list">
-          {todos.map(todo => (
+          {filteredTodos.map(todo => (
             <li key={todo.id} className={'todo-item' + (todo.done ? ' done' : '')}>
               <span onClick={() => toggleTodo(todo.id)}>{todo.text}</span>
               <button onClick={() => deleteTodo(todo.id)}>✕</button>

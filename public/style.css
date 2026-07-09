@@ -55,6 +55,32 @@ h1 {
   background: #3bb8ac;
 }
 
+.filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.filter-btn {
+  background: #262640;
+  border: none;
+  color: #9a9ab0;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.filter-btn:hover {
+  color: #eaeaea;
+}
+
+.filter-btn.active {
+  background: #4fd1c5;
+  color: #0f0f1a;
+  font-weight: bold;
+}
+
 .todo-list {
   list-style: none;
   padding: 0;
